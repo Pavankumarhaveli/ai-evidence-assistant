@@ -1,0 +1,40 @@
+name: Compare handovers
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Test scope, evidence, disagreements and scoring
+        run: python -m unittest discover -s tests -v
+      - name: Check rules and viewer syntax
+        run: |
+          python -m assistant identity --rules-only
+          sed -n '/^<script>$/,/^<\/script>$/p' assistant/viewer.html | sed '1d;$d' | node --check
+      - name: Compare rules and AI
+        if: hashFiles('reports/predictions.json') != ''
+        run: |
+          python -m assistant.report
+          python -m assistant trade
+          python -m assistant lending --omit B
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: hashFiles('reports/predictions.json') != ''
+        with:
+          name: handover-comparison
+          path: build/
+          if-no-files-found: error
+          retention-days: 14
