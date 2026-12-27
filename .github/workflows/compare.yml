@@ -26,13 +26,15 @@ jobs:
           python -m assistant identity --rules-only
           sed -n '/^<script>$/,/^<\/script>$/p' assistant/viewer.html | sed '1d;$d' | node --check
       - name: Compare rules and AI
-        if: hashFiles('reports/predictions.json') != ''
         run: |
-          python -m assistant.report
+          python -m assistant.report --check
+          python -m assistant.review
+          python -m assistant.review clearing --decide D=no
+          python -m assistant clearing --omit D
           python -m assistant trade
           python -m assistant lending --omit B
+          node tests/viewer.mjs build/review.html
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: hashFiles('reports/predictions.json') != ''
         with:
           name: handover-comparison
           path: build/

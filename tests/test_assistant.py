@@ -177,3 +177,38 @@ class Scoring(unittest.TestCase):
         trace["fingerprint"] = fingerprint(cases)
         _, data = build(cases, trace, KEYS)
         self.assertNotIn("<script>alert(123)", page(cases, trace, data["scores"]))
+
+
+class Review(unittest.TestCase):
+    def test_no_silent_acceptance(self):
+        from assistant.review import differences, reviewed
+        case = CASES_BY_ID["clearing"]
+        votes = verify_trace(CASES, stub())
+        votes["clearing/B"] = "yes"
+        votes["clearing/D"] = "no"
+        self.assertEqual([d["id"] for d in differences(case, votes)], ["D"])
+        self.assertEqual(reviewed(case, votes, {})["state"], "review")
+        self.assertEqual(reviewed(case, votes, {"D": "no"})["state"], "conflict")
+        self.assertEqual(reviewed(case, votes, {"D": "unknown"})["state"], "yes")
+        self.assertEqual(reviewed(case, votes, {})["state"], "review")
+
+    def test_cannot_add_off_scope_claim(self):
+        from assistant.review import reviewed
+        with self.assertRaises(ValueError):
+            reviewed(CASES_BY_ID["identity"], verify_trace(CASES, stub()), {"D": "yes"})
+
+    def test_disputed_negation(self):
+        from assistant.review import reviewed
+        case = CASES_BY_ID["trade"]
+        votes = verify_trace(CASES, stub())
+        votes.update({"trade/E": "yes", "trade/A": "yes"})
+        result = reviewed(case, votes, {"E": "no"})
+        self.assertEqual(result["state"], "conflict")
+        self.assertEqual(len(result["quotes"]), 2)
+
+    def test_snapshot_and_report(self):
+        from assistant.inputs import TRACE
+        trace = json.loads(TRACE.read_text())
+        report, data = build(CASES, trace, KEYS)
+        self.assertEqual(report, (TRACE.parent / "comparison.md").read_text())
+        self.assertEqual(len(data["drafts"]), len(CASES))
