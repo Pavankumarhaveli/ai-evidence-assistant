@@ -1,0 +1,482 @@
+[
+  {
+    "id": "mortgage",
+    "title": "Mortgage statements",
+    "topic": "erasure",
+    "owner": "Mortgage Servicing",
+    "question": "Has the print vendor deleted every copy of mortgage batch MS-284 from production staging, including retained versions?",
+    "request": "Obtain a staging inventory for MS-284 that includes all versions and the deletion log.",
+    "records": [
+      {
+        "id": "A",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The vendor accepted the purge request for MS-284 and closed the ticket."
+      },
+      {
+        "id": "B",
+        "source": "policy",
+        "scope": "target",
+        "text": "Print vendors must remove files and retained versions after delivery."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "target",
+        "text": "The deletion log confirms removal of MS-284 from production staging. A full inventory of objects and versions found no remaining copies of the batch."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "other",
+        "text": "Batch MS-285 still has a retained version."
+      },
+      {
+        "id": "E",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The print supervisor confirmed that all MS-284 statements were dispatched."
+      }
+    ]
+  },
+  {
+    "id": "trade",
+    "title": "Trade finance permissions",
+    "topic": "edit",
+    "owner": "Trade Finance Platform",
+    "question": "Can Trade Reviewers edit documents in the production Letters of Credit library?",
+    "request": "Repeat the effective permission check using only the Trade Reviewers role on Letters of Credit and reconcile both reports.",
+    "records": [
+      {
+        "id": "A",
+        "source": "check",
+        "scope": "target",
+        "text": "The production access evaluator reports that Trade Reviewers can edit documents in Letters of Credit after all grants and restrictions are applied."
+      },
+      {
+        "id": "B",
+        "source": "inventory",
+        "scope": "target",
+        "text": "Trade Reviewers is a group assigned to this library."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "other",
+        "text": "Trade Reviewers has read-only access to the Bank Guarantees library."
+      },
+      {
+        "id": "D",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The owner approved a change to restrict reviewers to viewing files."
+      },
+      {
+        "id": "E",
+        "source": "check",
+        "scope": "target",
+        "text": "The production access evaluator reports that Trade Reviewers cannot edit documents in Letters of Credit after all grants and restrictions are applied."
+      }
+    ]
+  },
+  {
+    "id": "lending",
+    "title": "Loan origination patch",
+    "topic": "patch",
+    "owner": "Lending Engineering",
+    "question": "Is patch LO-417 installed on every active application node in the production loan origination cluster?",
+    "request": "Match the LO-417 installation report to the full active node inventory.",
+    "records": [
+      {
+        "id": "A",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The release manager confirmed that the LO-417 deployment job completed successfully."
+      },
+      {
+        "id": "B",
+        "source": "check",
+        "scope": "target",
+        "text": "The installed-patch register on active production loan origination node ORG-03 shows LO-417 is absent."
+      },
+      {
+        "id": "C",
+        "source": "ticket",
+        "scope": "target",
+        "text": "All application nodes are deployment targets."
+      },
+      {
+        "id": "D",
+        "source": "inventory",
+        "scope": "target",
+        "text": "Six application nodes are active in production."
+      },
+      {
+        "id": "E",
+        "source": "check",
+        "scope": "other",
+        "text": "All nodes in the acceptance testing cluster have LO-417 installed."
+      }
+    ]
+  },
+  {
+    "id": "atm",
+    "title": "ATM fleet coverage",
+    "topic": "coverage",
+    "owner": "ATM Operations",
+    "question": "Is the endpoint protection agent reporting from every in-service production ATM?",
+    "request": "Reconcile the in-service ATM inventory with current agent heartbeats and identify missing terminals.",
+    "records": [
+      {
+        "id": "A",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The production register lists 428 ATMs in service."
+      },
+      {
+        "id": "B",
+        "source": "ticket",
+        "scope": "target",
+        "text": "Operations plans to refresh the ATM agent package."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "other",
+        "text": "All integration lab ATMs are sending heartbeats."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "target",
+        "text": "The live endpoint console flags three in-service production ATMs as missing agent heartbeats."
+      },
+      {
+        "id": "E",
+        "source": "policy",
+        "scope": "target",
+        "text": "Every production ATM must run the approved agent."
+      }
+    ]
+  },
+  {
+    "id": "gateway",
+    "title": "Open banking rotation",
+    "topic": "signer",
+    "owner": "API Security",
+    "question": "Does the production open banking gateway use only the replacement key to sign outgoing requests?",
+    "request": "Collect the active outbound signing key identifiers for every production gateway node.",
+    "records": [
+      {
+        "id": "A",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The gateway team has approval to retire the previous key."
+      },
+      {
+        "id": "B",
+        "source": "check",
+        "scope": "target",
+        "text": "Every production open banking gateway node reports the replacement key as its sole active signer for outbound requests."
+      },
+      {
+        "id": "C",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The vault contains both the previous and replacement keys."
+      },
+      {
+        "id": "D",
+        "source": "attestation",
+        "scope": "other",
+        "text": "The sandbox gateway signs requests with the previous key."
+      },
+      {
+        "id": "E",
+        "source": "check",
+        "scope": "target",
+        "text": "The replacement certificate passes chain validation on the production gateway."
+      }
+    ]
+  },
+  {
+    "id": "identity",
+    "title": "KYC guest access",
+    "topic": "read",
+    "owner": "Identity Workspace Team",
+    "question": "Does any guest account have read access to files in the production KYC cloud workspace?",
+    "request": "Obtain effective file permissions for all guests, including inherited and group access.",
+    "records": [
+      {
+        "id": "A",
+        "source": "policy",
+        "scope": "target",
+        "text": "Sharing customer verification files with guests requires approval."
+      },
+      {
+        "id": "B",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The KYC workspace lists six guest accounts."
+      },
+      {
+        "id": "C",
+        "source": "ticket",
+        "scope": "target",
+        "text": "Administrators propose disabling new invitations."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "other",
+        "text": "Two guests can read files in the training workspace."
+      },
+      {
+        "id": "E",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The workspace owner reviewed staff access to top-level folders."
+      }
+    ]
+  },
+  {
+    "id": "escrow",
+    "title": "Escrow export retention",
+    "topic": "erasure",
+    "owner": "Escrow Operations",
+    "question": "Has every copy of the escrow export been deleted from the production exchange, including archived versions?",
+    "request": "Inspect all archived versions and reconcile the retention register with the export inventory.",
+    "records": [
+      {
+        "id": "A",
+        "source": "check",
+        "scope": "target",
+        "text": "No file is visible in the exchange landing folder. The archive was outside this check."
+      },
+      {
+        "id": "B",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The cleanup task was marked complete."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "other",
+        "text": "There are no remaining copies in the test exchange."
+      },
+      {
+        "id": "D",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The exchange includes a landing folder and a recoverable archive."
+      },
+      {
+        "id": "E",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The custodian retrieved yesterday’s escrow export in full from the production exchange archive during the review."
+      }
+    ]
+  },
+  {
+    "id": "custody",
+    "title": "Custody document controls",
+    "topic": "edit",
+    "owner": "Custody Services",
+    "question": "Can external auditors edit documents in the live custody register?",
+    "request": "Verify document-level write permissions under an external auditor account.",
+    "records": [
+      {
+        "id": "A",
+        "source": "policy",
+        "scope": "target",
+        "text": "An external auditor should only be able to view records."
+      },
+      {
+        "id": "B",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The auditors successfully signed into the custody portal."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "target",
+        "text": "On the live register an external auditor changed a paragraph of a document and saved the revised copy in place."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "other",
+        "text": "The training register prohibits all changes by external auditors."
+      },
+      {
+        "id": "E",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The register owner requested a review of external users."
+      }
+    ]
+  },
+  {
+    "id": "fraud",
+    "title": "Fraud engine rollout",
+    "topic": "patch",
+    "owner": "Fraud Platform",
+    "question": "Is patch FR-82 installed on every active production fraud engine node?",
+    "request": "Obtain the FR-82 installation state on every active fraud engine node, including any running the old image.",
+    "records": [
+      {
+        "id": "A",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The service has two production pools using separate images."
+      },
+      {
+        "id": "B",
+        "source": "check",
+        "scope": "target",
+        "text": "The build service produced a signed image containing FR-82. This check did not inspect any live host."
+      },
+      {
+        "id": "C",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The deployment window for FR-82 is approved."
+      },
+      {
+        "id": "D",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The service owner confirms that the rollout is scheduled."
+      },
+      {
+        "id": "E",
+        "source": "check",
+        "scope": "other",
+        "text": "FR-82 is installed on every active node in the development environment."
+      }
+    ]
+  },
+  {
+    "id": "branches",
+    "title": "Branch workstation coverage",
+    "topic": "coverage",
+    "owner": "Branch Technology",
+    "question": "Is the endpoint protection agent reporting from every active branch workstation?",
+    "request": "Reconcile the branch asset register with endpoint reporting for every active workstation.",
+    "records": [
+      {
+        "id": "A",
+        "source": "check",
+        "scope": "target",
+        "text": "The agent is reporting from every active branch workstation according to the reconciled live inventory."
+      },
+      {
+        "id": "B",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The branch inventory contains managed workstations."
+      },
+      {
+        "id": "C",
+        "source": "attestation",
+        "scope": "target",
+        "text": "The service desk distributed the new agent installer."
+      },
+      {
+        "id": "D",
+        "source": "policy",
+        "scope": "target",
+        "text": "All workstations require endpoint protection."
+      },
+      {
+        "id": "E",
+        "source": "check",
+        "scope": "other",
+        "text": "Two inactive workstations in the disposal queue have stopped reporting."
+      }
+    ]
+  },
+  {
+    "id": "clearing",
+    "title": "Clearing gateway cutover",
+    "topic": "signer",
+    "owner": "Clearing Integration",
+    "question": "Does the live clearing gateway use only the replacement key to sign outgoing instructions?",
+    "request": "Reconcile the active signing configuration with observed instruction signatures for every live gateway instance.",
+    "records": [
+      {
+        "id": "A",
+        "source": "check",
+        "scope": "other",
+        "text": "The previous key is used for outbound signing on the training gateway."
+      },
+      {
+        "id": "B",
+        "source": "check",
+        "scope": "target",
+        "text": "Each live gateway instance uses only the replacement key for outgoing instruction signatures."
+      },
+      {
+        "id": "C",
+        "source": "ticket",
+        "scope": "target",
+        "text": "The migration was approved by change control."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "target",
+        "text": "Live signature verification attributes one in every ten outgoing instructions to the retired credential."
+      },
+      {
+        "id": "E",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The operator keeps the old certificate for historical verification."
+      }
+    ]
+  },
+  {
+    "id": "brokerage",
+    "title": "Brokerage research sharing",
+    "topic": "read",
+    "owner": "Research Collaboration",
+    "question": "Does any guest account have read access to files in the production research workspace?",
+    "request": "Collect the complete effective access list for guest accounts across production research files.",
+    "records": [
+      {
+        "id": "A",
+        "source": "inventory",
+        "scope": "target",
+        "text": "The directory contains several partner identities."
+      },
+      {
+        "id": "B",
+        "source": "ticket",
+        "scope": "target",
+        "text": "An external research collaboration is proposed."
+      },
+      {
+        "id": "C",
+        "source": "check",
+        "scope": "other",
+        "text": "A guest can read the demonstration workspace."
+      },
+      {
+        "id": "D",
+        "source": "check",
+        "scope": "target",
+        "text": "The complete production file permission review shows no guest account has read access to any research file."
+      },
+      {
+        "id": "E",
+        "source": "attestation",
+        "scope": "target",
+        "text": "Research staff finished their annual privacy training."
+      }
+    ]
+  }
+]

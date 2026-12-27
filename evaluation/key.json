@@ -1,0 +1,36 @@
+{
+  "mortgage": {
+    "C": "yes"
+  },
+  "trade": {
+    "A": "yes",
+    "E": "no"
+  },
+  "lending": {
+    "B": "no"
+  },
+  "atm": {
+    "D": "no"
+  },
+  "gateway": {
+    "B": "yes"
+  },
+  "identity": {},
+  "escrow": {
+    "E": "no"
+  },
+  "custody": {
+    "C": "yes"
+  },
+  "fraud": {},
+  "branches": {
+    "A": "yes"
+  },
+  "clearing": {
+    "B": "yes",
+    "D": "no"
+  },
+  "brokerage": {
+    "D": "no"
+  }
+}
