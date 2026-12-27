@@ -1,0 +1,190 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "fingerprint": "d6e0f9c2bd82d422b575816738200a5c07cae4f939301fa9e764d452e97c8679",
+  "commit": "4a881d77ba71045cee104e8c84130170fe4fc2e7",
+  "run": "52109024003",
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "transformers": "4.57.6",
+  "dtype": "bfloat16",
+  "inference_seconds": 918.74,
+  "observations": {
+    "mortgage/C": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "mortgage/E": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.148047,
+        0.851953
+      ]
+    },
+    "trade/A": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "trade/E": {
+      "label": "yes",
+      "weights": [
+        0.996827,
+        0.003173,
+        0
+      ]
+    },
+    "lending/A": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.001501,
+        0.998499
+      ]
+    },
+    "lending/B": {
+      "label": "no",
+      "weights": [
+        0,
+        1,
+        0
+      ]
+    },
+    "atm/D": {
+      "label": "no",
+      "weights": [
+        0,
+        1,
+        0
+      ]
+    },
+    "gateway/B": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "gateway/E": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.000431,
+        0.999569
+      ]
+    },
+    "identity/E": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0,
+        1
+      ]
+    },
+    "escrow/A": {
+      "label": "no",
+      "weights": [
+        0.000228,
+        0.679024,
+        0.320748
+      ]
+    },
+    "escrow/E": {
+      "label": "no",
+      "weights": [
+        0,
+        1,
+        0
+      ]
+    },
+    "custody/B": {
+      "label": "no",
+      "weights": [
+        0,
+        0.5,
+        0.5
+      ]
+    },
+    "custody/C": {
+      "label": "yes",
+      "weights": [
+        0.99883,
+        0.00117,
+        0
+      ]
+    },
+    "fraud/B": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.008577,
+        0.991422
+      ]
+    },
+    "fraud/D": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.377541,
+        0.622459
+      ]
+    },
+    "branches/A": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "branches/C": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.000035,
+        0.999965
+      ]
+    },
+    "clearing/B": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "clearing/D": {
+      "label": "no",
+      "weights": [
+        0,
+        0.999999,
+        0.000001
+      ]
+    },
+    "brokerage/D": {
+      "label": "yes",
+      "weights": [
+        1,
+        0,
+        0
+      ]
+    },
+    "brokerage/E": {
+      "label": "unknown",
+      "weights": [
+        0,
+        0.000004,
+        0.999996
+      ]
+    }
+  }
+}
